@@ -8,3 +8,8 @@ spring:
       chat:
         options:
           model: qwen-plus-2025-07-28
+    ollama:
+      chat:
+        options:
+          model: qwen3:8b
+      base-url: http://localhost:11434
