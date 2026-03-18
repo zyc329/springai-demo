@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: springAi_demo
+  ai:
+    openai:
+      base-url: https://dashscope.aliyuncs.com/compatible-mode
+      api-key: sk-990c40c0c62f410e8b8498740177a081
+      chat:
+        options:
+          model: qwen-plus-2025-07-28
