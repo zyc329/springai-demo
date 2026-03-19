@@ -41,7 +41,6 @@ public class ChatModelTest {
 
         // 2. 核心调用：ChatModel的generate方法 → 传入Prompt，返回ChatResponse
         Flux<ChatResponse> response = openaiChatModel.stream(prompt);
-
         return response.map(res->res.getResult().getOutput().getText());
     }
 
