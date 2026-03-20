@@ -29,8 +29,10 @@ public class ModelMain2 {
         this.chatModel = chatModel;
     }
 
-    // 1. 构建提示词
-    SystemMessage systemMessage = new SystemMessage("""
+    @GetMapping("/readFile")
+    public String readFileTest(){
+        // 1. 构建提示词
+        SystemMessage systemMessage = new SystemMessage("""
                         你是一个电脑文件助手，可以使用工具读取并分析内容
         
                         工作流程:
@@ -41,18 +43,15 @@ public class ModelMain2 {
                         可用工具清单：
                         - readFile:读取文件内容（使用此工具来获取到文件的内容）
         """);
-    UserMessage  userMessage=new UserMessage("""
+        UserMessage  userMessage=new UserMessage("""
                 读取 /Users/memoriescityz/Desktop/AI/ai-agen-springAI/springAi_demo/src/main/java/com/zyc/ai/base01_chatModel/ChatModelTest.java
                 文件并解释里面的代码内容
         """);
 
-    ToolCallback[] dateTimeTools = ToolCallbacks.from(new ReadFile2());
-    ChatOptions chatOptions = ToolCallingChatOptions.builder()
-            .toolCallbacks(dateTimeTools)
-            .build();
-    @GetMapping("/readFile")
-    public String readFileTest(){
-
+        ToolCallback[] dateTimeTools = ToolCallbacks.from(new ReadFile2());
+        ChatOptions chatOptions = ToolCallingChatOptions.builder()
+                .toolCallbacks(dateTimeTools)
+                .build();
 
         Prompt prompt = new Prompt(List.of(systemMessage,userMessage),chatOptions);
 

@@ -8,6 +8,7 @@ spring:
       chat:
         options:
           model: qwen-plus-2025-07-28
+          temperature: 0
 #    ollama:
 #      chat:
 #        options:
