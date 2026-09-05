@@ -8,6 +8,7 @@ import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.ai.chat.prompt.ChatOptions;
 import org.springframework.ai.chat.prompt.Prompt;
 import org.springframework.ai.model.tool.ToolCallingChatOptions;
+import org.springframework.ai.ollama.OllamaChatModel;
 import org.springframework.ai.openai.OpenAiChatModel;
 import org.springframework.ai.support.ToolCallbacks;
 import org.springframework.ai.tool.ToolCallback;
@@ -25,7 +26,7 @@ public class ModelMain2 {
     private final ChatModel chatModel;
 
     @Autowired
-    public ModelMain2(OpenAiChatModel chatModel){
+    public ModelMain2(OllamaChatModel chatModel){
         this.chatModel = chatModel;
     }
 

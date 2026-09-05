@@ -2,6 +2,8 @@ package com.zyc.ai.base02_tools.controller;
 
 import com.zyc.ai.base02_tools.tools.ReadFile1;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.client.advisor.ToolCallAdvisor;
+import org.springframework.ai.chat.client.advisor.api.BaseAdvisor;
 import org.springframework.ai.chat.messages.*;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
@@ -94,6 +96,7 @@ public class ModelMain1 {
        // 4.执行工具tool_call - 手动实现简易版
 
         ToolCallingManager toolCallingManager = ToolCallingManager.builder().build();
+
         while (response.hasToolCalls()){
             // 工具调用
             ToolExecutionResult toolExecutionResult = toolCallingManager.executeToolCalls(prompt,response);
